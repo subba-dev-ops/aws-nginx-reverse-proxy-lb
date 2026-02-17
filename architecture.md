@@ -16,6 +16,17 @@ Client → Nginx EC2 (public) → Backend1 (private)
 
 Nginx uses an `upstream` block to define a backend pool and round-robin load balancing by default.[web:10]
 
+### Health and failure handling
+
+- The `upstream backend` block uses `max_fails` and `fail_timeout` so that if a backend fails multiple times within a short window, Nginx marks it as temporarily unavailable and stops sending traffic to it.
+- A `/health` location is exposed on the Nginx server using `stub_status` to show basic Nginx stats (active connections, handled requests, etc.).
+
+### Weighted load balancing
+
+- The `upstream backend` block uses `weight` to control traffic distribution between backends.
+- Example: `backend1` uses `weight=3` and `backend2` uses `weight=1`, so backend1 receives a higher share of requests.
+
+
 ## Steps (Summary)
 
 1. Launch three EC2 instances in the same VPC:
@@ -34,4 +45,3 @@ Nginx uses an `upstream` block to define a backend pool and round-robin load bal
 
 4. Access the Nginx server public IP in a browser:
    - Refresh to see responses alternate between Backend 1 and Backend 2.
-

@@ -8,6 +8,9 @@ This repo contains a hands-on lab where I configured Nginx as a reverse proxy an
 - Distributing HTTP traffic across multiple backend EC2 instances (round-robin).
 - Using private IPs in a VPC for internal communication.
 - Basic automation with shell scripts for repeatable setup.
+- Basic failure handling using `max_fails` and `fail_timeout` on upstream servers.
+- Weighted round-robin load balancing between backend instances.
+
 
 ## Architecture
 
